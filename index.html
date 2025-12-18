@@ -3,896 +3,990 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amadeus Smart Converter</title>
+    <title>Al Khamees Travel and Tourism (voucher)</title>
     <style>
-        /* --- General Styles --- */
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Verdana, Arial, sans-serif; /* تغيير الخط */
+            margin: 20px;
+            padding: 20px;
+            background-color: #f8f8f8; /* لون خلفية أفتح قليلاً */
             color: #333;
-            margin: 0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            direction: ltr; /* Default to LTR for English interface */
-            text-align: left;
-            line-height: 1.6;
         }
-
-        /* --- Login Page Styles --- */
-        .login-container {
-            max-width: 400px;
-            width: 90%;
-            background-color: #ffffff;
-            padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
-            box-sizing: border-box;
-            display: block; /* Initially visible */
+        .voucher-container {
+            width: 85%; /* ممكن نزود العرض شوية */
+            max-width: 950px; /* أو نقلله حسب الرغبة */
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px; /* زيادة البادينج الداخلي */
+            border: 1px solid #dcdcdc; /* إطار أنعم وأخف */
+            border-radius: 10px; /* حواف دائرية أكثر */
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); /* ظل أوضح وأكثر نعومة */
+            position: relative; /* لجعل اللوجو بوزيشن أبسولوت داخله للشاشة */
         }
-        .login-container h1 {
-            color: #2c3e50;
+        .header {
             text-align: center;
-            margin-bottom: 30px;
-            font-size: 2em;
+            margin-bottom: 35px; /* مسافة أكبر بعد الهيدر */
+            border-bottom: 1px solid #e0e0e0; /* خط فاصل أرفع وأخف */
+            padding-bottom: 25px; /* بادينج أكبر */
         }
-        .login-form-group {
-            margin-bottom: 20px;
+        .header h1 {
+            color: #004085; /* لون أزرق أغمق للعنوان الرئيسي */
+            margin-bottom: 8px; /* مسافة أكبر */
+            font-size: 2.2em; /* حجم أكبر للعنوان */
         }
-        .login-container label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: #555;
-            font-size: 1.1em;
-        }
-        .login-container input[type="text"],
-        .login-container input[type="password"] {
-            width: calc(100% - 22px); /* 100% - padding - border */
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
-            box-sizing: border-box;
-            background-color: #fcfcfc;
-            direction: ltr; /* For input fields to type left-to-right */
-            text-align: left;
-        }
-        .login-container button {
-            background-color: #007bff;
-            color: white;
-            padding: 12px 25px;
-            border: none;
-            border-radius: 5px;
-            font-size: 18px;
-            cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            width: 100%;
-            display: block;
-            margin-top: 30px;
-        }
-        .login-container button:hover {
-            background-color: #0056b3;
-            transform: translateY(-2px);
-        }
-        .contact-info {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            text-align: center;
-            color: #666;
-            font-size: 0.95em;
-            direction: ltr;
-        }
-        .message {
-            margin-top: 20px;
-            padding: 10px;
-            border-radius: 5px;
-            text-align: center;
-            font-weight: bold;
-            display: none; /* Hidden by default */
-        }
-        .message.error {
-            background-color: #ffeaea;
-            color: #dc3545;
-            border: 1px solid #dc3545;
-        }
-        .message.success {
-            background-color: #e6ffe6;
-            color: #28a745;
-            border: 1px solid #28a745;
-        }
-
-        /* --- Converter Tool Styles (Existing Styles, with minor adjustments) --- */
-        .converter-container {
-            max-width: 900px;
-            width: 90%;
-            margin: 40px auto;
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            display: none; /* Hidden initially */
-            direction: ltr; /* Set to LTR for English conversion tool */
-            text-align: left;
-        }
-        .converter-container h1, .converter-container h2 {
-            color: #2c3e50;
-            text-align: center;
-            margin-bottom: 30px;
-        }
-        .converter-container .form-group {
-            margin-bottom: 20px;
-        }
-        .converter-container label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
+        .header p {
+            margin: 4px 0; /* مسافة بين فقرات الهيدر */
+            font-size: 1em; /* حجم نص مناسب */
             color: #555;
         }
-        .converter-container textarea {
-            width: calc(100% - 22px);
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
-            font-size: 16px;
-            box-sizing: border-box;
-            background-color: #fcfcfc;
-            min-height: 100px;
-            resize: vertical;
-            direction: ltr; /* Amadeus segments are LTR */
-            text-align: left;
+        /* New style for the red bold "Voucher" */
+        .voucher-title-left {
+            position: absolute;
+            top: 20px; /* Align with logo top */
+            left: 20px; /* Distance from left edge */
+            font-size: 2em; /* Make it large */
+            font-weight: bold;
+            color: red;
+            z-index: 100;
+            text-align: left; /* Ensure it aligns left */
         }
-        .converter-container .button-group {
+
+        .section-title {
+            background-color: #e9f5ff; /* لون خلفية أفتح لعنوان القسم */
+            padding: 12px 20px; /* زيادة البادينج */
+            margin-top: 30px; /* مسافة أكبر قبل العنوان */
+            margin-bottom: 20px; /* مسافة أكبر بعد العنوان */
+            border-radius: 6px;
+            font-weight: bold;
+            color: #0056b3; /* نفس لون الأزرق */
+            border-left: 6px solid #007bff; /* خط أزرق أغمق على اليسار */
+            font-size: 1.15em; /* حجم أكبر لعنوان القسم */
+        }
+        .field-group {
             display: flex;
-            justify-content: center;
-            gap: 15px;
-            margin-top: 30px;
             flex-wrap: wrap;
+            margin-bottom: 15px; /* زيادة المسافة بين مجموعات الحقول */
         }
-        .converter-container button {
+        .field {
+            flex: 1 1 48%;
+            margin-right: 4%;
+            margin-bottom: 20px; /* زيادة المسافة بين الحقول الفردية */
+        }
+        .field:nth-child(2n) {
+            margin-right: 0;
+        }
+        .field label {
+            display: block;
+            margin-bottom: 8px; /* مسافة أكبر بين الليبل ومربع الإدخال */
+            font-weight: bold;
+            color: #444; /* لون أغمق لليبل */
+            font-size: 0.95em; /* حجم أصغر قليلاً لليبل */
+        }
+        /* Style for inputs/select/textarea in screen view */
+        .field input[type="text"],
+        .field input[type="date"],
+        .field input[type="number"],
+        .field textarea,
+        .field select {
+            width: calc(100% - 22px); /* ضبط العرض ليتناسب مع البادينج والبوردر */
+            padding: 12px; /* زيادة البادينج داخل مربعات الإدخال */
+            border: 1px solid #000; /* تغيير لون البوردر إلى أسود خالص */
+            border-radius: 10px; /* زيادة التدوير من 6px إلى 10px (أو أكثر مثل 15px حسب رغبتك) */
+            font-size: 1em; /* حجم خط مناسب داخل المربعات */
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease; /* إضافة تأثير عند التركيز */
+        }
+        .field input[type="text"]:focus,
+        .field input[type="date"]:focus,
+        .field input[type="number"]:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: #333; /* تغيير لون الإطار عند التركيز إلى رمادي غامق / أسود */
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.1); /* تعديل الظل ليتناسب مع اللون الجديد */
+            outline: none; /* إزالة الإطار الافتراضي عند التركيز */
+        }
+        .field input[type="date"] {
+            width: calc(100% - 24px); /* ضبط دقيق للـ date input */
+        }
+        .field.full-width {
+            flex: 1 1 100%;
+            margin-right: 0;
+        }
+        .guest-details {
+            border: 1px solid #e0e0e0; /* إطار أنعم لتفاصيل الغرف */
+            padding: 20px; /* زيادة البادينج */
+            border-radius: 8px;
+            margin-bottom: 25px; /* مسافة أكبر بين الغرف */
+            background-color: #fdfdfd; /* خلفية بيضاء تقريباً */
+            display: block; /* Show by default on screen */
+        }
+        .guest-details h4 {
+            margin-top: 0;
+            margin-bottom: 15px; /* مسافة أكبر بعد عنوان الغرفة */
+            color: #0056b3;
+            font-size: 1.1em; /* حجم أكبر لعنوان الغرفة */
+        }
+        .button-group {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .button-group button {
             background-color: #007bff;
             color: white;
             padding: 12px 25px;
             border: none;
             border-radius: 5px;
-            font-size: 18px;
             cursor: pointer;
-            transition: background-color 0.3s ease, transform 0.2s ease;
-            white-space: nowrap;
+            font-size: 1.1em;
+            margin: 0 10px;
+            transition: background-color 0.3s ease;
         }
-        .converter-container button:hover {
+        .button-group button:hover {
             background-color: #0056b3;
-            transform: translateY(-2px);
         }
-        .converter-container button.clear-button {
+        textarea {
+            resize: vertical;
+            min-height: 90px; /* زيادة الارتفاع الافتراضي لمربعات النص */
+        }
+        /* اللوجو على الشاشة */
+        .logo {
+            position: absolute;
+            top: 20px; /* ضبط المسافة من الأعلى */
+            right: 20px; /* ضبط المسافة من اليمين */
+            width: 150px; /* أو الحجم المناسب للوجو */
+            height: auto;
+            z-index: 100; /* للتأكد من أنه يظهر فوق العناصر الأخرى */
+        }
+
+        /* Span to hold the value for printing */
+        .field .print-value {
+            display: none; /* Hidden on screen */
+            padding: 10px 0; /* Match input padding for vertical alignment */
+            font-size: 1em;
+            min-height: 1.2em; /* Ensure some height even if empty */
+            box-sizing: border-box;
+            word-wrap: break-word; /* Allow long text to wrap */
+        }
+
+        /* Styles for print (when printing to PDF) */
+        @media print {
+            body {
+                background-color: #fff;
+                margin: 0; /* Remove body margin for print */
+                padding: 0;
+            }
+            .voucher-container {
+                box-shadow: none;
+                border: 1px solid #a0a0a0; /* Keep the frame for print as well */
+                width: 95%; /* استخدام عرض أكبر للصفحة */
+                max-width: 100%;
+                padding: 20px 30px; /* Adjust padding for print */
+                margin: 10mm auto; /* إضافة هامش علوي وسفلي 10 مم وتوسيط أفقي */
+                page-break-after: always; /* لضمان طباعة كل قسيمة في صفحة جديدة لو كان هناك أكثر من قسيمة (لو لم يتم فصلهم بـ HTML) */
+            }
+            .button-group {
+                display: none;
+            }
+            /* اللوجو عند الطباعة - سيعود للظهور مرة واحدة في أعلى القسيمة */
+            .logo {
+                display: block; /* للتأكد من ظهور اللوجو عند الطباعة */
+                position: absolute; /* يعود إلى absolute ليظل ضمن الـ voucher-container */
+                top: 15px; /* ضبط مكانه للطباعة */
+                right: 15px; /* ضبط مكانه للطباعة */
+                width: 120px; /* قد تحتاج لتصغير حجم اللوجو قليلاً للطباعة */
+                z-index: 100; /* قيمة عادية للطباعة */
+            }
+            .voucher-title-left {
+                display: block; /* Show on print */
+                position: absolute; /* Relative to voucher-container */
+                top: 15px; /* Adjust for print */
+                left: 15px; /* Adjust for print */
+                font-size: 1.8em; /* Slightly smaller for print */
+                font-weight: bold;
+                color: red;
+                z-index: 100;
+            }
+            
+            /* Hide actual input fields and show print-value spans */
+            .field input,
+            .field textarea,
+            .field select {
+                display: none; /* Hide input fields */
+            }
+            .field .print-value {
+                display: block; /* Show print-value spans */
+                border: 1px solid #000 !important; /* بوردر أسود بسمك 1px */
+                border-radius: 6px; /* حواف مدورة للخانات في الطباعة */
+                background-color: transparent !important;
+                padding: 8px; /* بادينج داخلي ليكون النص بعيداً عن الإطار */
+                font-size: 1em; /* حجم خط مناسب للطباعة */
+                min-height: 1.2em;
+                box-sizing: border-box;
+                word-wrap: break-word; /* Allow long text to wrap */
+                line-height: 1.4; /* مسافة بين السطور للطباعة */
+                color: #222; /* لون نص أغمق للطباعة */
+            }
+
+            .field label {
+                font-weight: bold;
+                display: inline-block; /* Keep label inline with value */
+                min-width: 160px; /* زيادة العرض الأدنى لليبل لمساواة المحاذاة */
+                margin-right: 15px; /* مسافة أكبر بين الليبل والقيمة */
+                vertical-align: top; /* Align with top of content */
+                color: #444; /* لون الليبل للطباعة */
+            }
+            .field .print-value {
+                display: inline-block; /* Make value inline with label */
+                width: calc(100% - 180px); /* Adjust width based on label min-width + margin-right */
+                vertical-align: top;
+            }
+            /* For full-width fields, label should be block, then value block */
+            .field.full-width label {
+                display: block;
+                margin-bottom: 5px;
+                min-width: unset; /* Remove min-width for full-width labels */
+            }
+            .field.full-width .print-value {
+                display: block;
+                width: 100%;
+                margin-top: 5px;
+            }
+
+            .field-group {
+                display: flex;
+                flex-wrap: wrap;
+                margin-bottom: 8px; /* تقليل المسافة بين مجموعات الحقول في الطباعة */
+            }
+            .field {
+                flex: 1 1 48%;
+                margin-right: 4%;
+                margin-bottom: 8px; /* تقليل المسافة بين الحقول في الطباعة */
+            }
+            .field:nth-child(2n) {
+                margin-right: 0;
+            }
+            .field.full-width {
+                flex: 1 1 100%;
+                margin-right: 0;
+            }
+            .guest-details {
+                border: 1px dashed #cccccc; /* إطار متقطع لتفاصيل الغرف */
+                page-break-inside: avoid;
+                padding: 15px; /* بادينج أقل للطباعة */
+                margin-bottom: 15px; /* مسافة أقل بين تفاصيل الغرف */
+            }
+            .field textarea#room1Names,
+            .field textarea#room2Names,
+            .field textarea#room3Names,
+            .field textarea#room4Names,
+            .field textarea#room5Names,
+            .field textarea#notes { /* Updated to exclude supplements */
+                white-space: pre-wrap; /* للحفاظ على تنسيق الأسطر الجديدة */
+                width: 100%;
+                height: auto !important; /* السماح بتغير الارتفاع حسب المحتوى */
+            }
+
+            /* Adjust header and section titles for print */
+            .header {
+                padding-bottom: 12px;
+                margin-bottom: 20px;
+            }
+            .section-title {
+                margin-top: 20px;
+                margin-bottom: 12px;
+                padding: 10px 15px;
+                font-size: 1.1em; /* ضبط حجم الخط لعنوان القسم */
+            }
+        }
+    
+        /* --- Screen-only toolbar (utilities) --- */
+        body { padding-bottom: 90px; }
+
+        .no-print { display: block; }
+
+        .toolbar {
+            position: fixed;
+            left: 50%;
+            bottom: 18px;
+            transform: translateX(-50%);
+            background: rgba(255,255,255,0.98);
+            border: 1px solid #dcdcdc;
+            border-radius: 14px;
+            box-shadow: 0 6px 24px rgba(0,0,0,0.12);
+            padding: 10px 12px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            z-index: 9999;
+            max-width: min(980px, 96vw);
+        }
+        .toolbar button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.05s ease;
+        }
+        .toolbar button:hover { background-color: #0056b3; }
+        .toolbar button:active { transform: translateY(1px); }
+        .toolbar .secondary {
             background-color: #6c757d;
         }
-        .converter-container button.clear-button:hover {
-            background-color: #5a6268;
+        .toolbar .secondary:hover { background-color: #565e64; }
+        .toolbar .danger {
+            background-color: #dc3545;
         }
-        .converter-container button.copy-button {
-            background-color: #28a745;
+        .toolbar .danger:hover { background-color: #b02a37; }
+        .toolbar .hint {
+            font-size: 0.85em;
+            color: #666;
+            margin-left: 6px;
+            white-space: nowrap;
         }
-        .converter-container button.copy-button:hover {
-            background-color: #218838;
+
+        .error-text{
+            display:block;
+            margin-top:6px;
+            font-size:0.85em;
+            color:#b02a37;
         }
-        .results-section {
-            margin-top: 40px;
-            border-top: 1px solid #eee;
-            padding-top: 30px;
-            /* text-align: right; */ /* This was for full RTL block, now adjusting for mixed content */
+
+        @media print {
+            .no-print, .toolbar { display: none !important; }
+            body { padding-bottom: 0; }
         }
-        .results-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 20px;
-            flex-direction: row; /* Keep order for LTR languages like English */
+
+
+        .status{
+            margin-left:10px;
+            font-size:12px;
+            color:#2c3e50;
+            opacity:.9;
         }
-        .results-header h2 {
-            margin: 0;
-            text-align: left; /* Align heading to the left for English */
+        .tool-note{
+            width:100%;
+            font-size:12px;
+            color:#555;
+            margin-top:6px;
+            line-height:1.4;
         }
-        .flight-segment {
-            background-color: #f9f9f9;
-            border: 1px solid #e0e0e0;
-            border-radius: 6px;
-            padding: 15px 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            line-height: 1.8;
-            direction: rtl; /* Keep RTL for Arabic content */
-            font-size: 16px;
-            text-align: right; /* Ensure text aligns right within the segment */
-        }
-        .flight-segment p {
-            margin: 0; /* Remove default paragraph margin */
-            padding: 2px 0; /* Add slight padding for spacing */
-        }
-        .error-message {
-            color: #dc3545;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 20px;
-            background-color: #ffeaea;
-            border: 1px solid #dc3545;
-            padding: 10px;
-            border-radius: 5px;
-        }
-        .info-message {
-            color: #28a745;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 20px;
-        }
-        .copy-feedback {
-            text-align: center;
-            color: #28a745;
-            margin-top: 10px;
-            font-weight: bold;
-            opacity: 0;
-            transition: opacity 0.3s ease-in-out;
-            min-height: 20px;
-        }
-        .copy-feedback.show {
-            opacity: 1;
-        }
-        code {
-            background-color: #eee;
-            padding: 2px 4px;
-            border-radius: 3px;
-            font-family: 'Consolas', 'Monaco', monospace;
-            font-size: 0.9em;
-        }
+
     </style>
 </head>
 <body>
 
-    <div id="loginPage" class="login-container">
-        <h1>Login</h1>
+    <div class="voucher-container">
+        <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/4QLuRXhpZgAATU0AKgAAAAgABAE7AAIAAAAMAAABSodpAAQAAAABAAABVpydAAEAAAAYAAACzuocAAcAAAEMAAAAPgAAAAAc6gAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcmVtb24gZmFyYWcAAAWQAwACAAAAFAAAAqSQBAACAAAAFAAAAriSkQACAAAAAzg4AACSkgACAAAAAzg4AADqHAAHAAABDAAAAZgAAAAAHOoAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADIwMjU6MTI6MTggMTE6MzI6MDUAMjAyNToxMjoxOCAxMTozMjowNQAAAHIAZQBtAG8AbgAgAGYAYQByAGEAZwAAAP/hBB5odHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvADw/eHBhY2tldCBiZWdpbj0n77u/JyBpZD0nVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkJz8+DQo8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIj48cmRmOlJERiB4bWxuczpyZGY9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkvMDIvMjItcmRmLXN5bnRheC1ucyMiPjxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSJ1dWlkOmZhZjViZGQ1LWJhM2QtMTFkYS1hZDMxLWQzM2Q3NTE4MmYxYiIgeG1sbnM6ZGM9Imh0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvIi8+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iPjx4bXA6Q3JlYXRlRGF0ZT4yMDI1LTEyLTE4VDExOjMyOjA1Ljg3OTwveG1wOkNyZWF0ZURhdGU+PC9yZGY6RGVzY3JpcHRpb24+PHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9InV1aWQ6ZmFmNWJkZDUtYmEzZC0xMWRhLWFkMzEtZDMzZDc1MTgyZjFiIiB4bWxuczpkYz0iaHR0cDovL3B1cmwub3JnL2RjL2VsZW1lbnRzLzEuMS8iPjxkYzpjcmVhdG9yPjxyZGY6U2VxIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+PHJkZjpsaT5yZW1vbiBmYXJhZzwvcmRmOmxpPjwvcmRmOlNlcT4NCgkJCTwvZGM6Y3JlYXRvcj48L3JkZjpEZXNjcmlwdGlvbj48L3JkZjpSREY+PC94OnhtcG1ldGE+DQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgPD94cGFja2V0IGVuZD0ndyc/Pv/bAEMABwUFBgUEBwYFBggHBwgKEQsKCQkKFQ8QDBEYFRoZGBUYFxseJyEbHSUdFxgiLiIlKCkrLCsaIC8zLyoyJyorKv/bAEMBBwgICgkKFAsLFCocGBwqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKioqKv/AABEIAWYCJgMBIgACEQEDEQH/xAAfAAABBQEBAQEBAQAAAAAAAAAAAQIDBAUGBwgJCgv/xAC1EAACAQMDAgQDBQUEBAAAAX0BAgMABBEFEiExQQYTUWEHInEUMoGRoQgjQrHBFVLR8CQzYnKCCQoWFxgZGiUmJygpKjQ1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4eLj5OXm5+jp6vHy8/T19vf4+fr/xAAfAQADAQEBAQEBAQEBAAAAAAAAAQIDBAUGBwgJCgv/xAC1EQACAQIEBAMEBwUEBAABAncAAQIDEQQFITEGEkFRB2FxEyIygQgUQpGhscEJIzNS8BVictEKFiQ04SXxFxgZGiYnKCkqNTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqCg4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2dri4+Tl5ufo6ery8/T19vf4+fr/2gAMAwEAAhEDEQA/APpGiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigBCwHU0m9ScZ59KwPHerXeh+B9X1LTU33VvbM8Yxnn1/Cvi/SviL4stfFFvqiaxdy3DTKxVpCVfJ+7jpQB94g56UVW06d7nTbaeVdsksSu6+hIBNWaACkJA68UtIaAMi78W+HrC6e2vdasYJozh45LhVZT7gmtK1u7e9tUuLSZJ4ZBlJI2yrD2NfDvxlYj4va+SeTP/7KK+sfg/n/AIVD4c7f6J3Of4jQB0d/4m0PS7j7PqWrWdrNgNsmmCnHrg1bsNSstVtftOm3UV1BuK+ZC4ZcjqMivkf9pX/krAzgD7HH/M17P+zWc/B+HJz/AKbN+H3aAPWqKKKACiiigAooooAKKKKACiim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ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAP/2Q==" alt="Al Khamees Travel Logo" class="logo">
 
-        <div class="login-form-group">
-            <label for="username">Username:</label>
-            <input type="text" id="username" name="username" placeholder="Enter username">
+        <div class="voucher-title-left">Voucher</div>
+
+        <div class="header">
+            <h1 style="display: none;">Al Khamees Travel</h1>
+            <p style="color: red; font-weight: bold; font-size: 1.2em;">Al Khamees Travel and Tourism</p>
+            <p>Tel: (+965)1899777</p>
+            <p>للإتصال أو واتساب</p>
         </div>
 
-        <div class="login-form-group">
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" placeholder="Enter password">
-        </div>
-
-        <button id="loginButton">Login</button>
-
-        <div id="loginMessage" class="message"></div>
-
-        <div class="contact-info">
-            <p>For inquiries, please contact:</p>
-            <p><strong>Name:</strong> Remon</p>
-            <p><strong>Mobile:</strong> +201222880819</p>
-        </div>
-    </div>
-
-    <div id="converterToolPage" class="converter-container">
-        <h1>AMADEUS Converter</h1>
-        <p style="text-align: center; color: #666;">
-            Enter one or more Amadeus segments (each segment on a new line).
-            <br>
-            The converter will now attempt to automatically detect and parse segments.
-        </p>
-
-        <div class="form-group">
-            <label for="amadeusSegments">Amadeus Segments:</label>
-            <textarea id="amadeusSegments" rows="5" placeholder="Example:
-1 EY 656 E 30SEP 2*KWIAUH DK1 1610 1850 30SEP E 0 320 R
-2 MS 611 T 30SEP 2*CAIADD DK1 2330 0310 01OCT E 0 738 M"></textarea>
-        </div>
-
-        <div class="button-group">
-            <button id="convertButton">Convert</button>
-            <button id="clearInputButton" class="clear-button">Clear Input</button>
-        </div>
-
-        <div class="results-section">
-            <div class="results-header">
-                <h2>Converted Results</h2>
-                <div class="button-group" style="margin-top: 0; margin-bottom: 0; gap: 10px;">
-                    <button id="copyResultsButton" class="copy-button" style="padding: 8px 15px; font-size: 16px;">Copy</button>
-                    <button id="clearResultsButton" class="clear-button" style="padding: 8px 15px; font-size: 16px;">Clear Results</button>
-                </div>
+        <div class="section-title">Booking Details</div>
+        <div class="field-group">
+            <div class="field">
+                <label for="bookingRef">Booking Ref.:</label>
+                <input type="text" id="bookingRef" value="">
+                <span class="print-value" data-value=""></span>
             </div>
-            <div id="copyFeedback" class="copy-feedback">Copied successfully!</div>
-            <div id="resultsOutput">
-                <p style="text-align: center; color: #888;">Results will appear here after conversion.</p>
+            <div class="field">
+                <label for="date">Date:</label>
+                <input type="date" id="date">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="provider">Provider:</label>
+                <input type="text" id="provider" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="agentName">Agent Name:</label>
+                <input type="text" id="agentName" value="">
+                <span class="print-value" data-value=""></span>
             </div>
         </div>
+
+        <div class="section-title">Hotel Details</div>
+        <div class="field-group">
+            <div class="field full-width">
+                <label for="hotelName">Hotel Name:</label>
+                <input type="text" id="hotelName" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="hotelAddress">Hotel Address:</label>
+                <input type="text" id="hotelAddress" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="hotelTel">Hotel Phone Number:</label>
+                <input type="text" id="hotelTel" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="section-title">Accommodation Details</div>
+        <div class="field-group">
+            <div class="field">
+                <label for="holderName">Holder Name:</label>
+                <input type="text" id="holderName" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="arrivalDate">Arrival date:</label>
+                <input type="date" id="arrivalDate" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="departureDate">Departure date:</label>
+                <input type="date" id="departureDate" value="">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="nights">Nights:</label>
+                <input type="number" id="nights" value="" readonly>
+                <span class="print-value" data-value=""></span>
+                <small id="dateError" class="error-text no-print"></small>
+            </div>
+            <div class="field">
+                <label for="rooms">Rooms:</label>
+                <input type="number" id="rooms" value="" min="1" max="5">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="board">Board:</label>
+                <select id="board">
+                    <option value="Room Only">Room Only</option>
+                    <option value="Bed & Breakfast">Bed & Breakfast</option>
+                    <option value="Half Board">Half Board</option>
+                    <option value="Full Board">Full Board</option>
+                    <option value="All Inclusive">All Inclusive</option>
+                    <option value="Ultra All Inclusive">Ultra All Inclusive</option>
+                </select>
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="section-title">Room and Guest Details</div>
+
+        <div class="guest-details" id="roomDetails1">
+            <h4>Room 1:</h4>
+            <div class="field full-width">
+                <label for="room1Type">Room Type:</label>
+                <input type="text" id="room1Type" value="" data-base-type="DELUXE ROOM SEA VIEW - Y25 (All Inclusive)">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="room1Persons">Number of Persons in Room:</label>
+                <input type="number" id="room1Persons" value="" min="1">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="room1Names">Names:</label>
+                <textarea id="room1Names"></textarea>
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="guest-details" id="roomDetails2">
+            <h4>Room 2:</h4>
+            <div class="field full-width">
+                <label for="room2Type">Room Type:</label>
+                <input type="text" id="room2Type" value="" data-base-type="DELUXE ROOM SEA VIEW - Y25 (All Inclusive)">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="room2Persons">Number of Persons in Room:</label>
+                <input type="number" id="room2Persons" value="" min="1">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="room2Names">Names:</label>
+                <textarea id="room2Names"></textarea>
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="guest-details" id="roomDetails3">
+            <h4>Room 3:</h4>
+            <div class="field full-width">
+                <label for="room3Type">Room Type:</label>
+                <input type="text" id="room3Type" value="" data-base-type="Standard Room">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="room3Persons">Number of Persons in Room:</label>
+                <input type="number" id="room3Persons" value="" min="1">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="room3Names">Names:</label>
+                <textarea id="room3Names"></textarea>
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="guest-details" id="roomDetails4">
+            <h4>Room 4:</h4>
+            <div class="field full-width">
+                <label for="room4Type">Room Type:</label>
+                <input type="text" id="room4Type" value="" data-base-type="Standard Room">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="room4Persons">Number of Persons in Room:</label>
+                <input type="number" id="room4Persons" value="" min="1">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="room4Names">Names:</label>
+                <textarea id="room4Names"></textarea>
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="guest-details" id="roomDetails5">
+            <h4>Room 5:</h4>
+            <div class="field full-width">
+                <label for="room5Type">Room Type:</label>
+                <input type="text" id="room5Type" value="" data-base-type="Standard Room">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field">
+                <label for="room5Persons">Number of Persons in Room:</label>
+                <input type="number" id="room5Persons" value="" min="1">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field full-width">
+                <label for="room5Names">Names:</label>
+                <textarea id="room5Names"></textarea>
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="section-title">Cancellation and Amendment Policy</div>
+        <div class="field-group">
+            <div class="field full-width">
+                <label for="cancellationPolicy">Cancellation and Amendment Policy Details:</label>
+                <select id="cancellationPolicy">
+                    <option value="non refundable non amendable">non refundable non amendable</option>
+                    <option value="refundable">refundable</option>
+                </select>
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field" id="refundableUntilField">
+                <label for="refundableUntilDate">Refundable until:</label>
+                <input type="date" id="refundableUntilDate">
+                <span class="print-value" data-value=""></span>
+            </div>
+            <div class="field" id="cancellationPenaltyField">
+                <label for="cancellationPenalty">Cancellation Penalty:</label>
+                <input type="text" id="cancellationPenalty" placeholder="e.g., 50% or 100 KWD">
+                <span class="print-value" data-value=""></span>
+            </div>
+        </div>
+
+        <div class="section-title">Other Notes</div>
+        <div class="field full-width">
+            <label for="notes">Notes:</label>
+            <textarea id="notes"></textarea>
+            <span class="print-value" data-value=""></span>
+        </div>
+
+</div>
+
+    
+
+    <div class="toolbar no-print" aria-label="Voucher tools">
+        <button type="button" id="btnPrint">Download</button>
     </div>
+<script>
+        // JavaScript for automatic nights calculation
+        const arrivalDateInput = document.getElementById('arrivalDate');
+        const departureDateInput = document.getElementById('departureDate');
+        const nightsInput = document.getElementById('nights');
+        const roomsInput = document.getElementById('rooms');
+        const roomDetailsSections = [];
+        const roomTypeInputs = [];
+        const roomPersonsInputs = [];
 
-    <script>
-        // Get references to both pages
-        const loginPage = document.getElementById('loginPage');
-        const converterToolPage = document.getElementById('converterToolPage');
+        // Populate arrays for easy access
+        for (let i = 1; i <= 5; i++) {
+            roomDetailsSections.push(document.getElementById(`roomDetails${i}`));
+            roomTypeInputs.push(document.getElementById(`room${i}Type`));
+            roomPersonsInputs.push(document.getElementById(`room${i}Persons`));
+        }
 
-        // --- Login Logic ---
-        document.getElementById('loginButton').addEventListener('click', function() {
-            const usernameInput = document.getElementById('username').value;
-            const passwordInput = document.getElementById('password').value;
-            const loginMessage = document.getElementById('loginMessage');
+        function calculateNights() {
+            const arrival = new Date(arrivalDateInput.value);
+            const departure = new Date(departureDateInput.value);
 
-            // Hide any previous message
-            loginMessage.style.display = 'none';
-            loginMessage.classList.remove('error', 'success');
-            loginMessage.textContent = '';
-
-            // Required login credentials
-            const correctUsername = 'Remon';
-            const correctPassword = 'Asd12345@#';
-
-            if (usernameInput === correctUsername && passwordInput === correctPassword) {
-                loginMessage.classList.add('success');
-                loginMessage.textContent = 'Login successful! Redirecting...';
-                loginMessage.style.display = 'block';
-
-                // Successfully logged in: Hide login page and show converter tool
-                setTimeout(() => {
-                    loginPage.style.display = 'none';
-                    converterToolPage.style.display = 'block';
-                    document.body.style.justifyContent = 'flex-start'; // Adjust body alignment for converter
-                    document.body.style.alignItems = 'flex-start';
-                    document.body.style.margin = '20px'; // Re-add body margin for the tool page
-                }, 1000); // Give a small delay to show success message
+            if (arrival && departure && departure > arrival) {
+                const timeDiff = Math.abs(departure.getTime() - arrival.getTime());
+                const diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                nightsInput.value = diffDays;
+                // Update print value as well
+                nightsInput.nextElementSibling.textContent = diffDays;
+                nightsInput.nextElementSibling.dataset.value = diffDays;
             } else {
-                loginMessage.classList.add('error');
-                loginMessage.textContent = 'Incorrect username or password. Please try again.';
-                loginMessage.style.display = 'block';
+                nightsInput.value = '';
+                nightsInput.nextElementSibling.textContent = '';
+                nightsInput.nextElementSibling.dataset.value = '';
             }
+        }
+
+        function toggleRoomDetails() {
+            const numRooms = parseInt(roomsInput.value);
+
+            for (let i = 0; i < roomDetailsSections.length; i++) {
+                if (i < numRooms) {
+                    roomDetailsSections[i].style.display = 'block';
+                    updateRoomType(i + 1); // Update type when room becomes visible
+                    // Ensure print values are updated when rooms are toggled
+                    updateAllPrintValuesInRoom(roomDetailsSections[i]);
+                } else {
+                    roomDetailsSections[i].style.display = 'none';
+                    // Clear values and print values for hidden rooms
+                    roomDetailsSections[i].querySelectorAll('input, textarea, select').forEach(input => {
+                        input.value = '';
+                        const printSpan = input.nextElementSibling;
+                        if (printSpan && printSpan.classList.contains('print-value')) {
+                            printSpan.textContent = '';
+                            printSpan.dataset.value = '';
+                        }
+                    });
+                }
+            }
+            roomsInput.nextElementSibling.textContent = numRooms;
+            roomsInput.nextElementSibling.dataset.value = numRooms;
+        }
+
+        // Function to update the room type text with number of persons
+        function updateRoomType(roomNumber) {
+            const typeInput = document.getElementById(`room${roomNumber}Type`);
+            const personsInput = document.getElementById(`room${roomNumber}Persons`);
+            const baseType = typeInput.dataset.baseType; // Get the original base type
+            const typePrintValueSpan = typeInput.nextElementSibling;
+
+            if (typeInput && personsInput && baseType) {
+                const numPersons = parseInt(personsInput.value);
+                let displayValue;
+                if (!isNaN(numPersons) && numPersons > 0) {
+                    displayValue = `${baseType.replace(/ \(\d+ Persons\)/, '')} (${numPersons} Persons)`;
+                } else {
+                    displayValue = baseType.replace(/ \(\d+ Persons\)/, '');
+                }
+                typeInput.value = displayValue;
+                typePrintValueSpan.textContent = displayValue;
+                typePrintValueSpan.dataset.value = displayValue;
+            }
+        }
+
+        // Function to update all .print-value spans
+        function updateAllPrintValues() {
+            document.querySelectorAll('.field input, .field textarea, .field select').forEach(inputElement => {
+                const printValueSpan = inputElement.nextElementSibling;
+                if (printValueSpan && printValueSpan.classList.contains('print-value')) {
+                    let valueToSet;
+                    if (inputElement.tagName === 'SELECT') {
+                        valueToSet = inputElement.options[inputElement.selectedIndex].text; // Get display text for select
+                    } else if (inputElement.type === 'date') {
+                        // Format date for display like 10/08/2025
+                        const date = new Date(inputElement.value);
+                        if (!isNaN(date.getTime()) && inputElement.value !== '') { // Check for valid date and not empty string
+                            valueToSet = date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        } else {
+                            valueToSet = '';
+                        }
+                    } else {
+                        valueToSet = inputElement.value;
+                    }
+
+                    // Replace newlines with &#10; for data-value if it's a textarea
+                    if (inputElement.tagName === 'TEXTAREA') {
+                        printValueSpan.dataset.value = valueToSet.replace(/\n/g, '&#10;');
+                        printValueSpan.innerHTML = valueToSet.replace(/\n/g, '<br>'); // Use <br> for visual line breaks
+                    } else {
+                        printValueSpan.textContent = valueToSet;
+                        printValueSpan.dataset.value = valueToSet;
+                    }
+                }
+            });
+        }
+
+        // Helper to update print values within a specific room section
+        function updateAllPrintValuesInRoom(roomSection) {
+            roomSection.querySelectorAll('input, textarea, select').forEach(inputElement => {
+                const printValueSpan = inputElement.nextElementSibling;
+                if (printValueSpan && printValueSpan.classList.contains('print-value')) {
+                    let valueToSet;
+                    if (inputElement.tagName === 'SELECT') {
+                        valueToSet = inputElement.options[inputElement.selectedIndex].text;
+                    } else if (inputElement.type === 'date') {
+                        const date = new Date(inputElement.value);
+                        if (!isNaN(date.getTime()) && inputElement.value !== '') {
+                            valueToSet = date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        } else {
+                            valueToSet = '';
+                        }
+                    } else {
+                        valueToSet = inputElement.value;
+                    }
+
+                    if (inputElement.tagName === 'TEXTAREA') {
+                        printValueSpan.dataset.value = valueToSet.replace(/\n/g, '&#10;');
+                        printValueSpan.innerHTML = valueToSet.replace(/\n/g, '<br>');
+                    } else {
+                        printValueSpan.textContent = valueToSet;
+                        printValueSpan.dataset.value = valueToSet;
+                    }
+                }
+            });
+        }
+
+        // Cancellation Policy fields
+        const cancellationPolicySelect = document.getElementById('cancellationPolicy');
+        const refundableUntilField = document.getElementById('refundableUntilField');
+        const cancellationPenaltyField = document.getElementById('cancellationPenaltyField');
+
+        function toggleCancellationPolicyFields() {
+            if (cancellationPolicySelect.value === 'refundable') {
+                refundableUntilField.style.display = 'block';
+                cancellationPenaltyField.style.display = 'block';
+            } else {
+                refundableUntilField.style.display = 'none';
+                cancellationPenaltyField.style.display = 'none';
+                // Clear values when hidden
+                document.getElementById('refundableUntilDate').value = '';
+                document.getElementById('cancellationPenalty').value = '';
+            }
+            // Ensure print values are updated after toggling display
+            updateAllPrintValues();
+        }
+
+
+        // Add event listeners for general input/select changes
+        arrivalDateInput.addEventListener('change', calculateNights);
+        departureDateInput.addEventListener('change', calculateNights);
+        roomsInput.addEventListener('input', toggleRoomDetails);
+        cancellationPolicySelect.addEventListener('change', toggleCancellationPolicyFields); // Listener for cancellation policy
+
+        // Listen for changes on individual room persons input to update room type text
+        roomPersonsInputs.forEach((input, index) => {
+            input.addEventListener('input', () => updateRoomType(index + 1));
         });
 
-        // --- Amadeus Converter Tool Logic ---
-
-        // Airline and Airport data (provided lists remain the same, as they are codes/names)
-        const airlines = {
-            "TK": "الخطوط التركية", "FZ": "فلاي دبي", "SV": "الخطوط السعودية", "MS": "مصر للطيران",
-            "QR": "الخطوط القطرية", "EK": "طيران الإمارات", "WY": "الطيران العماني", "RJ": "الملكية الأردنية",
-            "EY": "الاتحاد للطيران", "GF": "الخطوط الخليجية", "KU": "الخطوط الكويتية", "ME": "طيران الشرق الأوسط (لبنان)",
-            "XY": "ناس للطيران (السعودية)", "G9": "العربية للطيران (الإمارات)", "J9": "طيران الجزيرة (الكويت)",
-            "W5": "ماهان إير (إيران)", "IR": "الخطوط الجوية الإيرانية", "IY": "اليمنية", "NP": "النيل للطيران (مصر)",
-            "NE": "نسما للطيران (مصر/السعودية)", "SM": "إير كايرو (مصر)", "UJ": "المصرية العالمية للطيران",
-            "ET": "الخطوط الجوية الإثيوبية", "TU": "الخطوط التونسية", "AH": "الخطوط الجوية الجزائرية",
-            "AT": "الخطوط الملكية المغربية", "B4": "النواقل الوطنية (موريتانيا)", "QY": "الخطوط الجوية السودانية",
-            "LH": "لوفتهانزا (ألمانيا)", "BA": "الخطوط البريطانية", "PC": "بيغاسوس التركية", "AZ": "أليطاليا (إيطاليا)",
-            "AF": "الخطوط الفرنسية", "KL": "كيه إل إم الهولندية", "IB": "إيبيريا الإسبانية",
-            "U2": "إيزي جيت (المملكة المتحدة)", "OS": "الخطوط النمساوية", "SK": "الخطوط الاسكندنافية",
-            "SN": "الخطوط البلجيكية", "QS": "سمارت وينغز (التشيك)", "OK": "الخطوط التشيكية",
-            "LO": "الخطوط البولندية", "LX": "سويس إنترناشونال إيرلاينز", "TP": "تاب البرتغالية",
-            "VY": "فويلينغ (إسبانيا)", "FB": "فلاي بلغاريا", "AY": "الخطوط الجوية الفنلندية",
-            "EI": "الخطوط الجوية الأيرلندية", "FI": "أيسلندا إير", "RO": "تاروم (رومانيا)",
-            "JU": "الخطوط الجوية الصربية", "OV": "نورديكا (إستونيا)", "BT": "إيربالتيك (لاتفيا)",
-            "UX": "إير أوروبا (إسبانيا)", "FR": "ريان إير (أيرلندا)", "W6": "ويز إير (المجر)",
-            "BY": "توي إيرويز (المملكة المتحدة)", "LS": "جيت2.كوم (المملكة المتحدة)",
-            "HV": "ترانسافيا (هولندا/فرنسا)", "EW": "يورو وينغز (ألمانيا)", "A3": "الخطوط الجوية اليونانية إيجه",
-            "OA": "أولمبيك إير (اليونان)", "CY": "سايبرس إيرويز (قبرص)", "KM": "إير مالطا",
-            "OU": "كرواتيا إيرلاينز", "JP": "أدريا إيرويز (سلوفينيا - توقفت)", "B2": "بيلافيا (بيلاروسيا)",
-            "PS": "الخطوط الجوية الأوكرانية الدولية", "EN": "إير دولوميتي (إيطالية)", "VO": "فولوتيا (إسبانية)",
-            "IG": "نيوس (إيطالية)", "XR": "ساس كونكت (الدنمارك/السويد)", "BD": "بلو إير (رومانيا - توقفت لكن معروفة)",
-            "X3": "توي فلاي ألمانيا (ألمانيا)", "SU": "إيروفلوت", "S7": "خطوط إس 7 الجوية", "UT": "يوت إير",
-            "DP": "بوبيدا (Pobeda Airlines)", "FV": "روسيا الخطوط الجوية", "WZ": "رد وينغز ايرلاينز",
-            "AI": "طيران الهند", "SQ": "الخطوط الجوية السنغافورية", "CX": "كاثي باسيفيك (هونغ كونغ)",
-            "JL": "الخطوط الجوية اليابانية", "NH": "أول نيبون إيرويز (اليابان)",
-            "KE": "الخطوط الجوية الكورية (كوريا الجنوبية)", "BR": "إيفا إير (تايوان)",
-            "CA": "الخطوط الجوية الصينية", "MU": "خطوط شرق الصين الجوية", "CZ": "خطوط جنوب الصين الجوية",
-            "TG": "الخطوط الجوية التايلاندية", "VN": "الخطوط الجوية الفيتنامية",
-            "PK": "الخطوط الجوية الباكستانية الدولية", "UL": "الخطوط الجوية السريلانكية",
-            "MH": "الخطوط الجوية الماليزية", "GA": "جارودا إندونيسيا", "PR": "الخطوط الجوية الفلبينية",
-            "CI": "تشاينا إيرلاينز (تايوان)", "OZ": "آسيانا إيرلاينز (كوريا الجنوبية)", "TR": "سكوت (سنغافورة)",
-            "OD": "ماليندو إير (ماليزيا)", "AK": "طيران آسيا (ماليزيا)", "D7": "طيران آسيا إكس (ماليزيا)",
-            "QZ": "إير آسيا إندونيسيا", "ID": "باتيك إير (إندونيسيا)", "JT": "ليون إير (إندونيسيا)",
-            "IW": "وينغز إير (إندونيسيا)", "J2": "أذربيجان الخطوط الجوية", "HY": "أوزبكستان إيرويز",
-            "KC": "إير أستانا (كازاخستان)", "DV": "سكات إيرلاينز (كازاخستان)", "QP": "طيران مالديفيان",
-            "BG": "بيمان بنغلاديش إيرلاينز", "5J": "سيبو باسيفيك (الفلبين)", "ZE": "إيستار جيت (كوريا الجنوبية)",
-            "LJ": "جين إير (كوريا الجنوبية)", "7C": "جيجو اير (كوريا الجنوبية)", "GK": "جيت ستار جابان (اليابان)",
-            "MM": "بيتش (اليابان)", "HO": "خطوط شنغهاي الجوية (الصين)", "MF": "خطوط شيامن الجوية (الشرق)",
-            "8Y": "ميانيغ إير (منغوليا)", "FM": "خطوط شنغهاي الجوية (الصين)",
-            "JD": "خطوط بكين كابيتال الجوية (الصين)", "PN": "خطوط ويست إير (الصين)",
-            "GX": "خطوط جوانغشي بيبو الخليج الجوية (الصين)", "DR": "خطوط فيتريكس ايرلاينز (إندونيسيا)",
-            "QG": "سيتيلينك (إندونيسيا)", "PG": "بانكوك ايرويز (تايلاند)", "VJ": "فييت جيت اير (فيتنام)",
-            "AA": "الخطوط الجوية الأمريكية", "DL": "دلتا إيرلاينز (الولايات المتحدة)",
-            "UA": "يونايتد إيرلاينز (الولايات المتحدة)", "AC": "الخطوط الجوية الكندية",
-            "AS": "خطوط ألاسكا الجوية (الولايات المتحدة)",
-            "WN": "ساوث ويست إيرلاينز (الولايات المتحدة)",
-            "B6": "جيت بلو إيرويز (الولايات المتحدة)",
-            "NK": "سبيريت إيرلاينز (الولايات المتحدة)",
-            "F9": "فرونتير إيرلاينز (الولايات المتحدة)",
-            "G4": "أليجانت إير (الولايات المتحدة)",
-            "SY": "صن كانتري إيرلاينز (الولايات المتحدة)", "TS": "إير ترانسات (كندا)",
-            "WS": "وست جيت (كندا)", "PD": "بورتر إيرلاينز (كندا)", "HA": "خطوط هاواي الجوية (الولايات المتحدة)",
-            "CM": "كوبا إيرلاينز (بنما)", "YX": "ريجسيونال إكسبريس (الولايات المتحدة)",
-            "G7": "غو جيت ايرلاينز (الولايات المتحدة)", "LA": "لاتام إيرلاينز (تشيلي - المجموعة الأم)",
-            "AR": "الخطوط الجوية الأرجنتينية", "AV": "أفيانكا (كولومبيا - المجموعة الأم)",
-            "AM": "أيرومكسيكو", "H2": "سكاي إيرلاين (تشيلي)", "JJ": "لاتام برازيل (البرازيل)",
-            "TA": "أفيانكا السلفادور", "PZ": "لاتام باراغواي", "LP": "لاتام بيرو",
-            "QF": "كانتاس (أستراليا)", "NZ": "طيران نيوزيلندا", "VA": "فيرجن أستراليا",
-            "FJ": "فيجي إيرويز", "PX": "إير نيوغيني (بابوا غينيا الجديدة)", "SB": "إير كاليدوني (كاليدونيا الجديدة)",
-            "SA": "الخطوط الجوية لجنوب أفريقيا", "KQ": "الخطوط الكينية", "HM": "طيران سيشل",
-            "MK": "طيران موريشيوس", "WB": "رواند إير (رواندا)", "DT": "تاغ أنغولا (أنجولا)",
-            "TM": "الخطوط الجوية الموزمبيقية", "QZ": "جنوب أفريقيا إكسبرس (جنوب أفريقيا - توقفت لكن معروفة)",
-            "VN": "خطوط جنوب أفريقيا إكسبرس (جنوب أفريقيا - توقفت)", "W3": "أزول لينهاس آيرياس (برازيلية - لكن رموز IATA قد تكون مضللة)",
-            "FX": "فيديكس إكسبرس", "UPS": "يو بي إس ايرلاينز", "PO": "بوينغ ايرلاينز"
-        };
-
-        const airports = {
-            "DXB": "دبي الدولي (الإمارات)", "KWI": "الكويت الدولي (الكويت)", "JED": "جدة الملك عبد العزيز الدولي (السعودية)",
-            "DOH": "الدوحة حمد الدولي (قطر)", "RUH": "الرياض الملك خالد الدولي (السعودية)", "AUH": "أبو ظبي الدولي (الإمارات)",
-            "BAH": "البحرين الدولي (البحرين)", "MCT": "مسقط الدولي (عمان)", "SHJ": "الشارقة الدولي (الإمارات)",
-            "DMM": "الدمام الملك فهد الدولي (السعودية)", "MED": "المدينة المنورة الأمير محمد بن عبد العزيز الدولي (السعودية)",
-            "ELQ": "القصيم الأمير نايف بن عبد العزيز الدولي (السعودية)", "HAS": "حائل الدولي (السعودية)",
-            "TUU": "طريف المحلي (السعودية)", "RAH": "رفحاء المحلي (السعودية)", "AQI": "القيصومة المحلي (السعودية)",
-            "HOF": "الهفوف المحلي (السعودية)", "TIF": "الطائف الإقليمي (السعودية)", "ABH": "أبها الدولي (السعودية)",
-            "GIZ": "جازان الملك عبد الله الإقليمي (السعودية)", "AHB": "أبها الإقليمي (السعودية)",
-            "BHH": "بيشة المحلي (السعودية)", "DWD": "الدوادمي المحلي (السعودية)", "EJH": "الوجه المحلي (السعودية)",
-            "KMC": "خميس مشيط المحلي (السعودية)", "RAE": "عرعر المحلي (السعودية)", "WAE": "وادي الدواسر المحلي (السعودية)",
-            "ULH": "العلا المحلي (السعودية)", "YNB": "ينبع الإقليمي (السعودية)", "XXN": "نجران المحلي (السعودية)",
-            "DWC": "دبي وورلد سنترال (آل مكتوم الدولي) (الإمارات)", "FJR": "الفجيرة الدولي (الإمارات)",
-            "RKT": "رأس الخيمة الدولي (الإمارات)", "KHS": "خصب (عمان)", "SOH": "صحار (عمان)", "DQM": "الدقم (عمان)",
-            "CAI": "القاهرة الدولي (مصر)", "LXR": "الأقصر الدولي (مصر)", "SSH": "شرم الشيخ الدولي (مصر)",
-            "HRG": "الغردقة الدولي (مصر)", "ATZ": "أسيوط (مصر)", "HBE": "برج العرب (الإسكندرية، مصر)",
-            "ALY": "النزهة (الإسكندرية، مصر)", "ASW": "أسوان الدولي (مصر)", "RMF": "مرسى علم الدولي (مصر)",
-            "MUH": "مرسى مطروح الدولي (مصر)", "HMB": "سوهاج الدولي (مصر)", "TCP": "طابا الدولي (مصر)",
-            "AMM": "الملكة علياء الدولي (عمان، الأردن)", "BEY": "رفيق الحريري الدولي (بيروت، لبنان)",
-            "DAM": "دمشق الدولي (سوريا)", "BGW": "بغداد الدولي (العراق)", "ERB": "أربيل الدولي (العراق)",
-            "IST": "إسطنبول (مطار إسطنبول الجديد، تركيا)", "SAW": "إسطنبول صبيحة كوكجن (تركيا)",
-            "AYT": "أنطاليا (تركيا)", "ESB": "أنقرة إسنبوغا الدولي (تركيا)", "ADB": "إزمير عدنان مندريس (تركيا)",
-            "IKA": "الإمام الخميني الدولي (طهران، إيران)", "THR": "مطار مهرآباد الدولي (طهران، إيران)",
-            "MHD": "مشهد الدولي (إيران)", "SYZ": "شيراز الدولي (إيران)", "TUN": "تونس قرطاج الدولي (تونس)",
-            "ALG": "الجزائر هواري بومدين الدولي (الجزائر)", "CMN": "الدار البيضاء محمد الخامس الدولي (المغرب)",
-            "AGP": "أكادير المسيرة الدولي (المغرب)", "FEZ": "فاس سايس الدولي (المغرب)", "RAK": "مراكش المنارة الدولي (المغرب)",
-            "KRT": "الخرطوم الدولي (السودان)", "HGA": "هرجيسا إيجال الدولي (صوماليلاند - الصومال)",
-            "MGQ": "مقديشو آدم عدي الدولي (الصومال)", "LHR": "لندن هيثرو (المملكة المتحدة)",
-            "LGW": "لندن جاتويك (المملكة المتحدة)", "STN": "لندن ستانستيد (المملكة المتحدة)",
-            "MAN": "مانشستر (المملكة المتحدة)", "EDI": "إدنبرة (المملكة المتحدة)", "DUB": "دبلن (أيرلندا)",
-            "CDG": "باريس شارل ديغول (فرنسا)", "ORY": "باريس أورلي (فرنسا)", "FRA": "فرانكفورت (ألمانيا)",
-            "MUC": "ميونخ (ألمانيا)", "BER": "برلين براندنبورغ (ألمانيا)", "DUS": "دوسلدورف (ألمانيا)",
-            "HAM": "هامبورغ (ألمانيا)", "STR": "شتوتغارت (ألمانيا)", "ZRH": "زيوريخ (سويسرا)",
-            "GVA": "جنيف (سويسرا)", "VIE": "فيينا (النمسا)", "AMS": "أمستردام سخيبول (هولندا)",
-            "BRU": "بروكسل (بلجيكا)", "CPH": "كوبنهاغن (الدنمارك)", "OSL": "أوسلو غارديرموين (النرويج)",
-            "ARN": "ستوكهولم أرلاندا (السويد)", "HEL": "هلسنكي فانتا (فنلندا)", "FCO": "روما فيوميتشينو (إيطاليا)",
-            "MXP": "ميلانو مالبينسا (إيطاليا)", "BCN": "برشلونة إل برات (إسبانيا)",
-            "MAD": "مدريد باراخاس أدولفو سواريز (إسبانيا)", "LIS": "لشبونة هومبرتو دلغادو (البرتغال)",
-            "PRG": "براغ فاكلاف هافيل (التشيك)", "WAW": "وارسو شوبان (بولندا)",
-            "BUD": "بودابست فيرينك ليزت الدولي (المجر)", "ATH": "أثينا الدولي (اليونان)",
-            "SKG": "سالونيك مقدونيا (اليونان)", "SOF": "صوفيا (بلغاريا)",
-            "OTP": "بوخارست هنري كواندا الدولي (رومانيا)", "BEG": "بلغراد نيكولا تيسلا (صربيا)",
-            "ZAG": "زغرب (كرواتيا)", "LJU": "ليوبليانا يوجي بوتشنيك (سلوفينيا)", "TIA": "تيرانا الأم تيريزا (ألبانيا)",
-            "SKP": "سكوبيه الدولي (مقدونيا الشمالية)", "SJJ": "سراييفو الدولي (البوسنة والهرسك)",
-            "FLR": "فلورنسا (إيطاليا)", "VCE": "فينيسيا ماركو بولو (إيطاليا)", "NAP": "نابولي (إيطاليا)",
-            "CTA": "كاتانيا (إيطاليا)", "PMO": "باليرمو (إيطاليا)", "BGY": "بيرغامو أوريو آل سيريو (إيطاليا)",
-            "CRL": "شارلروة بروكسل جنوب (بلجيكا)", "PMI": "بالما دي مايوركا (إسبانيا)",
-            "ALC": "أليكانتي (إسبانيا)", "VLC": "فالنسيا (إسبانيا)", "FAO": "فارو (البرتغال)",
-            "OPO": "بورتو (البرتغال)", "KRK": "كراكوف (بولندا)", "GDN": "غدانسك ليخ فاليسا (بولندا)",
-            "KTW": "كاتوفيتشي (بولندا)", "TXL": "برلين تيجيل (مغلق حالياً)", "SXF": "برلين شونفيلد (مغلق حالياً)",
-            "VNO": "فيلنيوس (ليتوانيا)", "RIX": "ريغا (لاتفيا)", "TLL": "تالين (إستونيا)",
-            "KGD": "كالينينغراد خربوفو (روسيا)", "PUY": "بولا (كرواتيا)", "SVO": "موسكو شيريميتيفو (روسيا)",
-            "DME": "موسكو دوموديدوفو (روسيا)", "VKO": "موسكو فنوكوفو (روسيا)", "LED": "سانت بطرسبرغ بولكوفو (روسيا)",
-            "KZN": "قازان الدولي (روسيا)", "AER": "سوتشي الدولي (روسيا)", "SVX": "يكاترينبورغ كولتسوفو (روسيا)",
-            "OVB": "نوفوسيبيرسك تولماتشيفو (روسيا)", "ROV": "روستوف نا دونو بلاطوف (روسيا)",
-            "ABA": "أباكان (روسيا)", "AAQ": "أنابا (روسيا)",
-            "KUL": "كوالالمبور الدولي (ماليزيا)", "BKK": "بانكوك سوفارنابومي (تايلاند)",
-            "DMK": "بانكوك دون موينغ (تايلاند)", "ICN": "سيؤول إنشيون (كوريا الجنوبية)",
-            "NRT": "طوكيو ناريتا (اليابان)", "HND": "طوكيو هانيدا (اليابان)", "HKG": "هونغ كونغ الدولي",
-            "PEK": "بكين كابيتال الدولي (الصين)", "PVG": "شنغهاي بودونغ الدولي (الصين)",
-            "CAN": "قوانغتشو باييون الدولي (الصين)", "SHA": "شنغهاي هونغكياو الدولي (الصين)",
-            "CTU": "تشنغدو شوانغليو الدولي (الصين)", "XIY": "شيان شيانيانغ الدولي (الشرق)",
-            "SZX": "شنتشن باوآن الدولي (الصين)", "CRK": "كلارك الدولي (الفلبين)",
-            "CEB": "ماكتان سيبو الدولي (الفلبين)", "MNL": "مانيلا نينوي أكينو الدولي (الفلبين)",
-            "DAD": "دا نانغ الدولي (فيتنام)", "HAN": "هانوي نوي باي الدولي (فيتنام)",
-            "SGN": "مدينة هو تشي منه تان سون نهات الدولي (فيتنام)", "REP": "سيم ريب الدولي (كمبوديا)",
-            "PQC": "فو كوك الدولي (فيتنام)", "CNX": "تشيانغ ماي الدولي (تايلاند)",
-            "HKT": "بوكيت الدولي (تايلاند)", "KTM": "كاتماندو تريبوفان الدولي (نيبال)",
-            "DAC": "دكا شاه جلال الدولي (بنغلاديش)", "ISB": "إسلام أباد الدولي (باكستان)",
-            "LHE": "لاهور علامة إقبال الدولي (باكستان)", "KHI": "كراتشي جناح الدولي (باكستان)",
-            "MLE": "ماليه فيلانا الدولي (المالديف)", "GAN": "غان الدولي (المالديف)",
-            "GYD": "باكو حيدر علييف الدولي (أذربيجان)", "TSE": "أستانا الدولي (كازاخستان)",
-            "TAS": "طشقند الدولي (أوزبكستان)", "CGK": "جاكرتا سوكارنو هاتا الدولي (إندونيسيا)",
-            "DPS": "دينباسار نغوراه راي (بالي، إندونيسيا)", "SUB": "سورابايا جواندا (إندونيسيا)",
-            "PEN": "بينانغ الدولي (ماليزيا)", "BKI": "كوتا كينابالو (ماليزيا)",
-            "CMB": "كولومبو باندرانايكي (سريلانكا)", "GOI": "غوا دابوليم (الهند)",
-            "BLR": "بنغالور كيمبيغودا (الهند)", "MAA": "تشيناي (الهند)", "HYD": "حيدر أباد راجيف غاندي (الهند)",
-            "CCU": "كولكاتا نيتاجي سوبهاس تشاندرا بوس (الهند)", "DEL": "نيودلهي إنديرا غاندي (الهند)",
-            "BOM": "مومباي تشاتراباتي شيفاجي (الهند)", "IXM": "مادوراي (الهند)",
-            "CJB": "كويمباتور (الهند)", "UPG": "ماكاسار سلطان حسن الدين (إندونيسيا)",
-            "KNO": "ميدان كوالانامو (إندونيسيا)", "JOG": "يوجياكارتا الدولي (إندونيسيا)",
-            "SRG": "سمارانغ أحمد ياني الدولي (إندونيسيا)", "KIX": "أوساكا كانساي الدولي (اليابان)",
-            "FUK": "فوكوكا (اليابان)", "CTS": "سابورو تشيتوس الجديدة (اليابان)", "HKD": "هاكوداته (اليابان)",
-            "JFK": "نيويورك جون إف كينيدي (الولايات المتحدة)", "LAX": "لوس أنجلوس (الولايات المتحدة)",
-            "ORD": "شيكاغو أوهير (الولايات المتحدة)", "YYZ": "تورونتو بيرسون (كندا)",
-            "YVR": "فانكوفر (كندا)", "MEX": "مكسيكو سيتي (المكسيك)", "MIA": "ميامي الدولي (الولايات المتحدة)",
-            "ATL": "أتلانتا هارتسفيلd جاكسون (الولايات المتحدة)", "DEN": "دنفر الدولي (الولايات المتحدة)",
-            "DFW": "دالاس فورت وورث الدولي (الولايات المتحدة)", "SEA": "سياتل تاكوما الدولي (الولايات المتحدة)",
-            "BOS": "بوسطن لوغان الدولي (الولايات المتحدة)", "MCO": "أورلاندو الدولي (الولايات المتحدة)",
-            "LAS": "لاس فيغاس هاري ريد الدولي (الولايات المتحدة)", "SFO": "سان فرانسيسكو الدولي (الولايات المتحدة)",
-            "CLT": "شارلوت دوغلاس الدولي (الولايات المتحدة)", "PHX": "فينيكس سكاي هاربر الدولي (الولايات المتحدة)",
-            "PDX": "بورتلاند الدولي (الولايات المتحدة)", "SLC": "سولت ليك سيتي الدولي (الولايات المتحدة)",
-            "MSP": "منيابوليس سانت بول الدولي (الولايات المتحدة)", "DTW": "ديترويت متروبوليتان (الولايات المتحدة)",
-            "IAH": "هيوستن جورج بوش بينكونتيننتال (الولايات المتحدة)", "PTY": "بنما سيتي توكومن الدولي (بنما)",
-            "CUN": "كانكون الدولي (المكسيك)", "GRU": "ساو باولو غوارولوس (البرازيل)",
-            "EZE": "بوينس آيرس إيزيزا (الأرجنتين)", "SCL": "سانتياغو أرتورو ميرينو بينيتيز (تشيلي)",
-            "BOG": "بوغوتا إل دورادو الدولي (كولومبيا)", "LIM": "ليما خورخي شافيز الدولي (بيرو)",
-            "PUJ": "بونتا كانا (جمهورية الدومينيكان)", "UIO": "كيتو ماريسكال سوكر الدولي (الإكوادور)",
-            "GIG": "ريو دي جانيرو غاليغو الدولي (البرازيل)", "SYD": "سيدني كينغسفورد سميث (أستراليا)",
-            "MEL": "ملبورن (أستراليا)", "AKL": "أوكلاند (نيوزيلندا)", "BNE": "بريسبان (أستراليا)",
-            "PER": "بيرث (أستراليا)", "ADL": "أديلايد (أستراليا)", "CHC": "كرايستشيرش (نيوزيلندا)",
-            "WLG": "ويلينغتون (نيوزيلندا)", "PPT": "بابيتي فآ الدولي (بولينيزيا الفرنسية)",
-            "NAN": "نادي الدولي (فيجي)", "APW": "أبيا فاليولو الدولي (ساموا)",
-            "POM": "بورت مورسبي جاكسون الدولي (بابوا غينيا الجديدة)",
-            "ADD": "أديس أبابا بول الدولي (إثيوبيا)", // <--- هذا هو الإضافة الجديدة
-            "SA": "الخطوط الجوية لجنوب أفريقيا", "KQ": "الخطوط الكينية", "HM": "طيران سيشل",
-            "MK": "طيران موريشيوس", "WB": "رواند إير (رواندا)", "DT": "تاغ أنغولا (أنجولا)",
-            "TM": "الخطوط الجوية الموزمبيقية", "QZ": "جنوب أفريقيا إكسبرس (جنوب أفريقيا - توقفت لكن معروفة)",
-            "VN": "خطوط جنوب أفريقيا إكسبرس (جنوب أفريقيا - توقفت)", "W3": "أزول لينهاس آيرياس (برازيلية - لكن رموز IATA قد تكون مضللة)",
-            "FX": "فيديكس إكسبرس", "UPS": "يو بي إس ايرلاينز", "PO": "بوينغ ايرلاينز"
-        };
-
-        // Function to convert 24-hour time to 12-hour format with AM/PM
-        function formatTime12Hour(time24) {
-            if (!time24 || time24.length !== 4) return 'غير محدد';
-            let hours = parseInt(time24.substring(0, 2), 10);
-            const minutes = time24.substring(2, 4);
-            const ampm = hours >= 12 ? 'مساءً' : 'صباحًا';
-            hours = hours % 12;
-            hours = hours ? hours : 12; // The hour '00' should be '12'
-            return `${hours.toString().padStart(2, '0')}:${minutes} ${ampm}`;
-        }
-
-        // Function to get day name from a date object
-        function getDayName(date) {
-            const days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
-            return days[date.getDay()];
-        }
-
-        // Function to get month name from month code
-        function getMonthName(monthCode) {
-            const months = {
-                'JAN': 'يناير', 'FEB': 'فبراير', 'MAR': 'مارس', 'APR': 'أبريل',
-                'MAY': 'مايو', 'JUN': 'يونيو', 'JUL': 'يوليو', 'AUG': 'أغسطس',
-                'SEP': 'سبتمبر', 'OCT': 'أكتوبر', 'NOV': 'نوفمبر', 'DEC': 'ديسمبر'
-            };
-            return months[monthCode.toUpperCase()] || 'غير معروف';
-        }
-
-        // Helper to get month number from month code (0-11)
-        function getMonthNumber(monthCode) {
-            const monthMap = {
-                'JAN': 0, 'FEB': 1, 'MAR': 2, 'APR': 3, 'MAY': 4, 'JUN': 5,
-                'JUL': 6, 'AUG': 7, 'SEP': 8, 'OCT': 9, 'NOV': 10, 'DEC': 11
-            };
-            return monthMap[monthCode.toUpperCase()];
-        }
-
-        // Helper to get month code from month number (0-11)
-        function getMonthCode(monthNumber) {
-            const months = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
-            return months[monthNumber];
-        }
-
-        // Main function to parse a single segment with more flexibility
-        function parseAmadeusSegment(segmentString) {
-            console.log("Parsing segment:", segmentString); // Log the raw segment
-            const result = { rawSegment: segmentString };
-            // Split the segment string by any sequence of whitespace
-            const parts = segmentString.trim().split(/\s+/); 
-            console.log("Segment parts:", parts); // Log parts array
-            
-            if (parts.length < 5) { 
-                result.error = "Invalid segment format. Not enough data to parse. Check if the segment is complete.";
-                console.error("Parse Error: " + result.error);
-                return result;
-            }
-
-            let airlineCode = null;
-            let flightNumber = null;
-            let departureDatePart = null;
-            let routePart = null; 
-            let departureTime = null;
-            let arrivalTime = null;
-            let arrivalDatePart = null; 
-
-            // Step 1: Extract basic info - Segment Number, Airline Code, Flight Number, Booking Class
-            
-result.segmentNumber = parts[0];
-
-let startIndex = 0;
-
-// Detect if airline code and flight number are merged (like QR1077)
-if (/^[A-Z]{2}\d{3,4}$/i.test(parts[1])) {
-    airlineCode = parts[1].substring(0, 2);
-    flightNumber = parts[1].substring(2);
-    result.bookingClass = parts[2];
-    startIndex = 3;
-} else {
-    airlineCode = parts[1];
-    flightNumber = parts[2];
-    result.bookingClass = parts[3];
-    startIndex = 4;
-}
- 
-
-            console.log("Initial extraction - Airline:", airlineCode, "Flight#:", flightNumber, "Booking Class:", result.bookingClass);
-
-
-            // Step 2: Find the departure date (DDMMM)
-            for (let i = 0; i < parts.length; i++) {
-                if (/\d{2}[A-Z]{3}/i.test(parts[i])) { 
-                    departureDatePart = parts[i].toUpperCase();
-                    console.log("Found departureDatePart:", departureDatePart);
-                    break; 
-                }
-            }
-
-            if (!departureDatePart) {
-                result.error = "Could not find a valid departure date (e.g., '30SEP').";
-                console.error("Parse Error: " + result.error);
-                return result;
-            }
-
-            // Step 3: Find the route (AAABBB) and times (HHHH)
-            let foundTimes = [];
-            for (let i = 0; i < parts.length; i++) {
-                const part = parts[i];
-                // *** IMPROVED REGEX FOR ROUTE PART (AGAIN, SLIGHT ADJUSTMENT) ***
-                // This regex will capture the 6-letter code after optional numbers and star
-                const routeMatch = part.match(/^(?:[0-9]+\*)?([A-Z]{6})$/i);
-                if (!routePart && routeMatch) { 
-                    routePart = routeMatch[1].toUpperCase();
-                    console.log("Found routePart:", routePart);
-                }
-
-                // Search for 4-digit times
-                if (/\b\d{4}\b/.test(part)) { 
-                    foundTimes.push(part);
-                }
-            }
-            console.log("Found times array:", foundTimes);
-
-            // Assign departure and arrival times from foundTimes
-            if (foundTimes.length >= 2) {
-                departureTime = foundTimes[0];
-                arrivalTime = foundTimes[1];
-            }
-            console.log("Departure Time:", departureTime, "Arrival Time:", arrivalTime);
-
-
-            // Step 4: Find explicit arrival date if it exists (e.g., after times, like '01OCT')
-            for (let i = parts.length - 1; i >= 0; i--) {
-                const currentPart = parts[i].toUpperCase();
-                // Ensure it's a date format and not the same as departure date
-                if (/\d{2}[A-Z]{3}/.test(currentPart) && currentPart !== departureDatePart) {
-                    // Check if this date appears *after* the times we found
-                    let lastTimeIndex = -1;
-                    if(foundTimes.length > 0) {
-                        // Find the index of the last found time in the original parts array
-                        lastTimeIndex = parts.lastIndexOf(foundTimes[foundTimes.length - 1]);
-                    }
-                    
-                    if (lastTimeIndex !== -1 && i > lastTimeIndex) {
-                        arrivalDatePart = currentPart;
-                        console.log("Found explicit arrivalDatePart:", arrivalDatePart);
-                        break;
+        document.querySelectorAll('.field input[type="text"], .field input[type="number"], .field textarea').forEach(input => {
+            input.addEventListener('input', () => {
+                const printValueSpan = input.nextElementSibling;
+                if (printValueSpan && printValueSpan.classList.contains('print-value')) {
+                    if (input.tagName === 'TEXTAREA') {
+                        printValueSpan.dataset.value = input.value.replace(/\n/g, '&#10;');
+                        printValueSpan.innerHTML = input.value.replace(/\n/g, '<br>');
+                    } else {
+                        printValueSpan.textContent = input.value;
+                        printValueSpan.dataset.value = input.value;
                     }
                 }
-            }
+            });
+        });
 
-
-            // Final validation of extracted critical components
-            if (!airlineCode || !flightNumber || !departureDatePart || !routePart || !departureTime || !arrivalTime) {
-                result.error = "Could not identify all critical flight components. Missing: " +
-                              (!airlineCode ? "Airline Code, " : "") +
-                              (!flightNumber ? "Flight Number, " : "") +
-                              (!departureDatePart ? "Departure Date, " : "") +
-                              (!routePart ? "Route (Origin/Destination), " : "") +
-                              (!departureTime ? "Departure Time, " : "") +
-                              (!arrivalTime ? "Arrival Time" : "");
-                result.error = result.error.replace(/, $/, ''); // Remove trailing comma and space
-                console.error("Parse Error: " + result.error);
-                return result;
-            }
-
-            // Assign extracted values
-            result.airlineCode = airlineCode;
-            result.flightNumber = flightNumber;
-            result.bookingClass = result.bookingClass; 
-
-            const depDateDay = parseInt(departureDatePart.substring(0, 2), 10);
-            const depDateMonthCode = departureDatePart.substring(2, 5).toUpperCase();
-            result.day = depDateDay;
-            result.month = depDateMonthCode;
-
-            // Infer year based on current date
-            const now = new Date();
-            const currentYear = now.getFullYear();
-            const parsedMonthNumber = getMonthNumber(result.month);
-
-            let departureYear = currentYear;
-            let tempDepartureDateForYearCheck = new Date(currentYear, parsedMonthNumber, result.day);
-            tempDepartureDateForYearCheck.setHours(12, 0, 0, 0); 
-            now.setHours(12, 0, 0, 0); 
-
-            // If the parsed date (in current year) is in the past, assume next year
-            if (tempDepartureDateForYearCheck < now) {
-                departureYear = currentYear + 1;
-            }
-            result.year = departureYear;
-            console.log("Departure Year determined as:", result.year);
-
-            result.origin = routePart.substring(0, 3);
-            result.destination = routePart.substring(3, 6);
-            result.departureTime = departureTime;
-            result.arrivalTime = arrivalTime;
-
-            // Determine arrival date
-            let arrivalDay = result.day;
-            let arrivalMonthCode = result.month; // Initialize with departure month code
-            let arrivalYear = result.year;
-
-            if (arrivalDatePart) {
-                const arrDateDay = parseInt(arrivalDatePart.substring(0, 2), 10);
-                const arrDateMonthCode = arrivalDatePart.substring(2, 5).toUpperCase();
-                
-                arrivalDay = arrDateDay;
-                arrivalMonthCode = arrDateMonthCode;
-
-                // Calculate arrival year based on departure date and explicit arrival date
-                const depDateObjForCalc = new Date(result.year, getMonthNumber(result.month), result.day, parseInt(result.departureTime.substring(0,2)), parseInt(result.departureTime.substring(2,4)));
-                let explicitArrivalDateForCalc = new Date(result.year, getMonthNumber(arrivalMonthCode), arrivalDay, parseInt(result.arrivalTime.substring(0,2)), parseInt(result.arrivalTime.substring(2,4)));
-                
-                // If explicit arrival date (day/month) is chronologically *before* the departure date (considering year of departure), it's next year
-                // This accounts for year rollover (e.g., Dec to Jan) or if the day/month of arrival is simply earlier than departure
-                if (explicitArrivalDateForCalc.getTime() < depDateObjForCalc.getTime()) {
-                    arrivalYear = result.year + 1;
-                } else {
-                    arrivalYear = result.year;
+        document.querySelectorAll('.field select').forEach(select => {
+            select.addEventListener('change', () => {
+                const printValueSpan = select.nextElementSibling;
+                if (printValueSpan && printValueSpan.classList.contains('print-value')) {
+                    printValueSpan.textContent = select.options[select.selectedIndex].text;
+                    printValueSpan.dataset.value = select.options[select.selectedIndex].text;
                 }
-                console.log("Explicit Arrival Date Found. Arr Year:", arrivalYear);
+            });
+        });
 
-            } else {
-                // If no explicit arrival date, assume same day unless arrival time implies next day
-                const depHours = parseInt(result.departureTime.substring(0,2), 10);
-                const arrHours = parseInt(result.arrivalTime.substring(0,2), 10);
-                const depMinutes = parseInt(result.departureTime.substring(2,4), 10);
-                const arrMinutes = parseInt(result.arrivalTime.substring(2,4), 10);
-
-                // *** التعديل الذي تم هنا ***
-                // تم تغيير 'departureMonthCode' إلى 'result.month'
-                const departureDateTime = new Date(departureYear, getMonthNumber(result.month), depDateDay, depHours, depMinutes);
-                let arrivalDateTime = new Date(departureYear, getMonthNumber(result.month), depDateDay, arrHours, arrMinutes);
-
-                // If arrival time is earlier than departure time on the same calendar day, it implies next day
-                if (arrivalDateTime < departureDateTime) {
-                    arrivalDateTime.setDate(arrivalDateTime.getDate() + 1); // Increment day by 1
-                    arrivalDay = arrivalDateTime.getDate();
-                    arrivalMonthCode = getMonthCode(arrivalDateTime.getMonth());
-                    arrivalYear = arrivalDateTime.getFullYear();
-                    console.log("Arrival inferred as next day. Arr Date:", arrivalDay, arrivalMonthCode, arrivalYear);
+        document.querySelectorAll('.field input[type="date"]').forEach(dateInput => {
+            dateInput.addEventListener('change', () => {
+                const printValueSpan = dateInput.nextElementSibling;
+                if (printValueSpan && printValueSpan.classList.contains('print-value')) {
+                    const date = new Date(dateInput.value);
+                    if (!isNaN(date.getTime()) && dateInput.value !== '') { // Check for valid date and not empty string
+                        const formattedDate = date.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', year: 'numeric' });
+                        printValueSpan.textContent = formattedDate;
+                        printValueSpan.dataset.value = formattedDate;
+                    } else {
+                        printValueSpan.textContent = '';
+                        printValueSpan.dataset.value = '';
+                    }
                 }
-            }
+            });
+        });
 
-            result.arrivalDay = arrivalDay;
-            result.arrivalMonth = arrivalMonthCode;
-            result.arrivalYear = arrivalYear;
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set today's date for the 'Date:' field
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0'); // Month is 0-indexed
+            const day = String(today.getDate()).padStart(2, '0');
+            const formattedDateISO = `${year}-${month}-${day}`;
+            document.getElementById('date').value = formattedDateISO;
 
+            calculateNights(); // Calculate nights based on initial dates
+            toggleRoomDetails(); // Show/hide rooms based on initial value
+            toggleCancellationPolicyFields(); // Set initial state for cancellation fields
+            updateAllPrintValues(); // Ensure all print values are set initially
+        });
 
-            // Extract airline and airport names
-            result.airlineName = airlines[result.airlineCode.toUpperCase()] || result.airlineCode;
-            result.originName = airports[result.origin.toUpperCase()] || result.origin;
-            result.destinationName = airports[result.destination.toUpperCase()] || result.destination;
+    
+        // --- Utilities: print button / logo upload / save-load draft ---
+        const btnPrint = document.getElementById('btnPrint');
+        // Safety: if toolbar is placed after script, buttons won't be found
+        if (!document.getElementById('btnPrint')) { /* no-op */ }
 
-            // Format dates and times
-            const departureDateObj = new Date(result.year, getMonthNumber(result.month), result.day);
-            const arrivalDateObj = new Date(result.arrivalYear, getMonthNumber(result.arrivalMonth), result.arrivalDay);
+        const btnSave  = document.getElementById('btnSave');
+        const btnLoad  = document.getElementById('btnLoad');
+        const btnClear = document.getElementById('btnClear');
+const dateError = document.getElementById('dateError');
 
+        const LS_DRAFT_KEY = 'alkhamees_voucher_draft_v1';
+        const statusEl = document.getElementById('toolStatus');
+        let statusTimer = null;
 
-            result.formattedDepartureTime = formatTime12Hour(result.departureTime);
-            result.formattedArrivalTime = formatTime12Hour(result.arrivalTime);
-
-            // Ensure formatted date includes day name and year consistently
-            result.formattedDepartureDate = `${getDayName(departureDateObj)} ${result.day} ${getMonthName(result.month)} ${result.year}`;
-            result.formattedArrivalDate = `${getDayName(arrivalDateObj)} ${result.arrivalDay} ${getMonthName(result.arrivalMonth)} ${result.arrivalYear}`;
-
-            console.log("Successfully parsed:", result);
-            return result;
+        function toast(msg){
+            try{
+                if (!statusEl) return;
+                statusEl.textContent = msg || '';
+                clearTimeout(statusTimer);
+                statusTimer = setTimeout(()=>{ statusEl.textContent=''; }, 3500);
+            }catch(e){}
+        }
+function setError(msg){
+            if (!dateError) return;
+            dateError.textContent = msg || '';
         }
 
+        function saveDraft(){
+            const data = {};
+            document.querySelectorAll('.field input, .field textarea, .field select').forEach(el => {
+                if (!el.id) return;
+                data[el.id] = el.value;
+                if (el.dataset && el.dataset.baseType) {
+                    data[el.id + '__baseType'] = el.dataset.baseType;
+                }
+            });
+            try{
+                localStorage.setItem(LS_DRAFT_KEY, JSON.stringify(data));
+                toast('Draft saved ✅');
+            }catch(e){
+                toast('Save failed: storage blocked');
+            }
+        }
 
-        document.getElementById('convertButton').addEventListener('click', function() {
-            console.log("Convert button clicked!");
-            const amadeusSegmentsInput = document.getElementById('amadeusSegments').value;
-            const resultsOutput = document.getElementById('resultsOutput');
-            const segments = amadeusSegmentsInput.trim().split('\n').filter(s => s.trim() !== '');
+        function loadDraft(){
+            try{
+                const raw = localStorage.getItem(LS_DRAFT_KEY);
+                if (!raw) { toast('No saved draft found'); return; }
+                const data = JSON.parse(raw);
 
-            resultsOutput.innerHTML = ''; // Clear previous results
+                Object.keys(data).forEach(key => {
+                    if (key.endsWith('__baseType')) return;
+                    const el = document.getElementById(key);
+                    if (!el) return;
+                    el.value = data[key];
+                    const baseKey = key + '__baseType';
+                    if (data[baseKey] && el.dataset) el.dataset.baseType = data[baseKey];
+                });
 
-            console.log("Input segments:", segments);
+                calculateNights();
+                toggleRoomDetails();
+                toggleCancellationPolicyFields();
+                for (let i = 1; i <= 5; i++) updateRoomType(i);
+                updateAllPrintValues();
 
-            if (segments.length === 0) {
-                resultsOutput.innerHTML = '<p class="info-message">Please enter Amadeus segments to convert.</p>';
-                console.log("No segments entered.");
+                toast('Draft loaded ✅');
+            }catch(e){
+                toast('Load failed');
+            }
+        }
+
+        function clearForm(){
+            if (!confirm('Clear all fields?')) return;
+
+            document.querySelectorAll('.field input, .field textarea').forEach(el => {
+                if (!el.id) return;
+                el.value = '';
+                if (el.dataset && el.dataset.baseType) {
+                    el.dataset.baseType = '';
+                }
+            });
+
+            document.querySelectorAll('.field select').forEach(sel => {
+                sel.selectedIndex = 0;
+            });
+
+            roomsInput.value = 1;
+
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            document.getElementById('date').value = `${year}-${month}-${day}`;
+
+            setError('');
+            calculateNights();
+            toggleRoomDetails();
+            toggleCancellationPolicyFields();
+            updateAllPrintValues();
+        }
+
+        if (btnPrint) btnPrint.addEventListener('click', (e)=>{ e.preventDefault(); try { window.print(); } catch(err){ toast('Print blocked. Download & open in Chrome/Edge.'); } });
+        if (btnSave)  btnSave.addEventListener('click', (e)=>{ e.preventDefault(); saveDraft(); });
+        if (btnLoad)  btnLoad.addEventListener('click', (e)=>{ e.preventDefault(); loadDraft(); });
+        if (btnClear) btnClear.addEventListener('click', (e)=>{ e.preventDefault(); clearForm(); toast('Cleared'); });
+
+        // Improve date validation message (wrap original calculateNights)
+        const _originalCalculateNights = calculateNights;
+        calculateNights = function(){
+            const arrival = new Date(arrivalDateInput.value);
+            const departure = new Date(departureDateInput.value);
+
+            if (arrivalDateInput.value && departureDateInput.value && !(departure > arrival)) {
+                nightsInput.value = '';
+                nightsInput.nextElementSibling.textContent = '';
+                nightsInput.nextElementSibling.dataset.value = '';
+                setError('Departure date must be after arrival date.');
                 return;
             }
+            setError('');
+            return _originalCalculateNights();
+        };
 
-            let allSegmentsData = [];
-            let hasError = false;
+        // Re-bind date listeners to use the wrapped calculateNights
+        try{
+            arrivalDateInput.removeEventListener('change', _originalCalculateNights);
+            departureDateInput.removeEventListener('change', _originalCalculateNights);
+        }catch(e){}
+        arrivalDateInput.addEventListener('change', calculateNights);
+        departureDateInput.addEventListener('change', calculateNights);
 
-            segments.forEach(segmentString => {
-                const parsed = parseAmadeusSegment(segmentString);
-                allSegmentsData.push(parsed);
-                if (parsed.error) {
-                    hasError = true;
-                    resultsOutput.innerHTML += `<div class="error-message">Error parsing segment: <code>${segmentString}</code><br>${parsed.error}</div>`;
-                    console.error("Error encountered for segment:", segmentString, parsed.error);
-                }
-            });
 
-            if (hasError) {
-                console.log("Errors present, stopping rendering of successful segments.");
-                return; // If there are errors, display them and stop.
-            }
-
-            // Generate HTML for each segment based on the new desired format
-            if (allSegmentsData.length > 0) {
-                resultsOutput.innerHTML = ''; // Clear "Results will appear here" message if any segment is parsed successfully
-            }
-            
-            allSegmentsData.forEach((data, index) => {
-                // Only render if there was no error for this specific segment
-                if (!data.error) {
-                    let segmentHtml = `<div class="flight-segment">`;
-                    segmentHtml += `<p>✈️شركة الطيران:&nbsp;${data.airlineName}</p>`;
-                    segmentHtml += `<p>من ${data.originName} (${data.origin}) - إلى ${data.destinationName} (${data.destination})</p>`;
-                    segmentHtml += `<p>المغادرة: ✈️ ${data.formattedDepartureTime} ⏰، 📅 ${data.formattedDepartureDate}</p>`;
-                    segmentHtml += `<p>الوصول: 🛬 ${data.formattedArrivalTime} ⏰، 📅 ${data.formattedArrivalDate}</p>`;
-                    segmentHtml += `</div>`;
-                    resultsOutput.innerHTML += segmentHtml;
-
-                    if (index < allSegmentsData.length - 1) {
-                        resultsOutput.innerHTML += '<hr style="border-top: 1px dashed #ccc; margin: 25px 0;">'; 
-                    }
-                    console.log("Segment successfully rendered:", data.rawSegment);
-                }
-            });
-
-            if (resultsOutput.innerHTML === '') {
-                 resultsOutput.innerHTML = '<p class="info-message">No valid segments were parsed successfully.</p>';
-                 console.log("No valid segments were parsed successfully, showing info message.");
-            }
-        });
-
-        document.getElementById('clearInputButton').addEventListener('click', function() {
-            document.getElementById('amadeusSegments').value = '';
-            console.log("Input cleared.");
-        });
-
-        document.getElementById('clearResultsButton').addEventListener('click', function() {
-            document.getElementById('resultsOutput').innerHTML = '<p style="text-align: center; color: #888;">Results will appear here after conversion.</p>';
-            document.getElementById('copyFeedback').classList.remove('show');
-            console.log("Results cleared.");
-        });
-
-        document.getElementById('copyResultsButton').addEventListener('click', function() {
-            const resultsText = document.getElementById('resultsOutput').innerText;
-            navigator.clipboard.writeText(resultsText).then(() => {
-                const copyFeedback = document.getElementById('copyFeedback');
-                copyFeedback.classList.add('show');
-                setTimeout(() => {
-                    copyFeedback.classList.remove('show');
-                }, 2000);
-                console.log("Results copied successfully.");
-            }).catch(err => {
-                console.error('Failed to copy text: ', err);
-                alert('Failed to copy results. Please copy manually.');
+        // Keep base type in sync when user edits room type manually (on change to avoid cursor jumping)
+        roomTypeInputs.forEach((typeInput, idx) => {
+            if (!typeInput) return;
+            typeInput.addEventListener('change', () => {
+                const cleaned = (typeInput.value || '').replace(/\s*\(\d+\s*Persons\)\s*$/i, '').trim();
+                typeInput.dataset.baseType = cleaned || typeInput.dataset.baseType || '';
+                updateRoomType(idx + 1);
+                updateAllPrintValues();
             });
         });
-    </script>
+
+        // Load saved logo on startup (if any)</script>
 </body>
 </html>
-
-
